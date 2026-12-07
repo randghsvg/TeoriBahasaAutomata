@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Materi 3: Pemanfaatan Teori | Nurul Fiqhranie Azizah Ashfar</title>
+<meta name="description" content="Materi 3: pemanfaatan teori bahasa formal dan automata pada compiler, regex, bahasa alami, sirkuit, dan batas komputasi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <a class="logo" href="index.html">Tipe<span>-0</span></a>
+  <ul><li><a href="materi1.html">Materi 1</a></li><li><a href="materi2.html">Materi 2</a></li><li><a href="materi3.html" class="on" aria-current="page">Materi 3</a></li><li><a href="#referensi">Referensi</a></li></ul>
+</nav></div></header>
+
+<main>
+<div class="part" id="m3"><div class="wrap rv">
+  <span class="no" aria-hidden="true">3</span>
+  <span class="kicker">Materi 3</span>
+  <h2>Pemanfaatan Teori Bahasa Formal dan Automata</h2>
+  <p>Konsep pada Materi 1 dan 2 dipakai langsung dalam perangkat lunak, perangkat keras, dan analisis bahasa yang kita gunakan sehari-hari.</p>
+  <div class="toc"><a href="#peta">Peta pemanfaatan</a><a href="#compiler">Studi kasus: compiler</a><a href="#bidang">Bidang lain</a><a href="#batas">Batas komputasi</a></div>
+</div></div>
+
+<section id="peta"><div class="wrap">
+  <div class="rv"><span class="kicker k2">3.1 · Peta</span>
+  <h2 class="t">Peta pemanfaatan tiap tingkat Chomsky</h2>
+  <p class="sub">Semakin sederhana modelnya, semakin cepat dan mudah dianalisis. Praktisi umumnya memilih model paling sederhana yang masih cukup untuk masalahnya.</p></div>
+  <div class="tw rv"><table>
+    <tr><th>Tipe</th><th>Model</th><th>Mesin</th><th>Pemanfaatan</th></tr>
+    <tr><td><span class="dotl" style="background:var(--t3)"></span>3</td><td>Regular expression, regular grammar</td><td>Finite Automaton</td><td>Lexer compiler, pencarian dan validasi teks, desain sirkuit digital, alur UI dan protokol jaringan, pencarian pola DNA</td></tr>
+    <tr><td><span class="dotl" style="background:var(--t2)"></span>2</td><td>Context Free Grammar</td><td>Pushdown Automaton</td><td>Parser bahasa pemrograman, validasi HTML/XML/JSON, parsing kalimat bahasa alami, struktur sekunder RNA</td></tr>
+    <tr><td><span class="dotl" style="background:var(--t1)"></span>1</td><td>Context-Sensitive Grammar</td><td>Linear Bounded Automaton</td><td>Kendala yang bergantung konteks, misalnya variabel harus dideklarasikan sebelum dipakai (dalam praktik dicek dengan tabel simbol)</td></tr>
+    <tr><td><span class="dotl" style="background:var(--t0)"></span>0</td><td>Unrestricted Grammar</td><td>Turing Machine</td><td>Dasar teori komputabilitas: menentukan masalah yang tidak dapat diselesaikan algoritma apa pun</td></tr>
+  </table></div>
+</div></section>
+
+<section id="compiler" class="alt"><div class="wrap">
+  <div class="rv"><span class="kicker k3">3.2 · Studi kasus</span>
+  <h2 class="t">Compiler: dua tingkat Chomsky bekerja berurutan</h2>
+  <p class="sub">Compiler dan interpreter memecah pekerjaan menjadi beberapa tahap, dan tiap tahap memakai model formal yang paling sesuai.</p></div>
+  <div class="pipe rv">
+    <div class="box" style="border-top:5px solid var(--p2)"><b>Kode sumber</b><code>a + b * c</code></div>
+    <span class="arr">→</span>
+    <div class="box" style="border-top:5px solid var(--p3)"><b>Lexer</b><small>Regular · Finite Automaton. Memecah teks menjadi token memakai ekspresi reguler.</small></div>
+    <span class="arr">→</span>
+    <div class="box" style="border-top:5px solid var(--p4)"><b>Parser</b><small>Context Free · Pushdown Automaton. Menyusun token menjadi pohon parse menurut CFG.</small></div>
+    <span class="arr">→</span>
+    <div class="box" style="border-top:5px solid var(--p5)"><b>Analisis semantik</b><small>Memeriksa konteks, mis. variabel sudah dideklarasikan. Ini di luar kemampuan CFG.</small></div>
+    <span class="arr">→</span>
+    <div class="box" style="border-top:5px solid var(--pink)"><b>Kode target</b><small>Kode mesin atau bytecode.</small></div>
+  </div>
+  <div class="demo rv">
+    <h3 style="font-family:var(--serif);margin:0 0 6px">Coba sendiri: lexer dan parser mini</h3>
+    <p class="sub" style="margin-bottom:16px">Grammar yang dipakai sama dengan <a href="materi2.html" style="border-bottom:2px solid var(--pink)">Materi 2</a>: E → E+T | T, T → T*F | F, F → (E) | id. Token <b>id</b> berupa nama atau angka.</p>
+    <label for="src">Ketik ekspresi</label>
+    <input class="inp" id="src" type="text" value="a + b * c" autocomplete="off" spellcheck="false">
+    <div class="ex" id="exs" aria-label="Contoh masukan"></div>
+    <div class="stage"><h4>Tahap 1 · Lexer (Tipe-3)</h4><div id="toks"></div></div>
+    <div class="stage"><h4>Tahap 2 · Parser (Tipe-2)</h4><div class="res" id="pres"></div><pre class="tree" id="ptree"></pre></div>
+  </div>
+</div></section>
+
+<section id="bidang"><div class="wrap">
+  <div class="rv"><span class="kicker k4">3.3 · Bidang lain</span>
+  <h2 class="t">Pemanfaatan di bidang lain</h2></div>
+  <div class="two rv">
+    <div class="card"><h3>Regex dan pencarian teks</h3><p>Perintah grep, pencarian di editor teks, dan validasi formulir (email, nomor telepon) memakai ekspresi reguler. Banyak mesin regex mengubah ekspresi menjadi automata agar pencocokan cepat.</p></div>
+    <div class="card"><h3>Format data dan markup</h3><p>HTML, XML, dan JSON bersifat bersarang. Parser memeriksa tag dan kurung yang seimbang dengan CFG dan stack, persis seperti cara kerja PDA.</p></div>
+    <div class="card"><h3>Pemrosesan bahasa alami</h3><p>Hierarki Chomsky awalnya diusulkan untuk menggambarkan bahasa manusia. CFG (dan versi probabilistiknya) dipakai untuk parsing sintaks kalimat, sedangkan finite-state transducer dipakai untuk morfologi dan pemeriksa ejaan.</p></div>
+    <div class="card"><h3>Perangkat keras, protokol, dan game</h3><p>Finite state machine dipakai untuk merancang sirkuit sekuensial, lampu lalu lintas, mesin penjual otomatis, status koneksi TCP, hingga perilaku karakter dalam game.</p></div>
+    <div class="card"><h3>Verifikasi dan keamanan</h3><p>Model checking memodelkan sistem sebagai automata untuk memeriksa sifat tertentu, seperti bebas deadlock, secara otomatis. Pemeriksaan input berdasarkan grammar yang jelas juga mengurangi celah akibat parser yang salah menafsirkan masukan.</p></div>
+    <div class="card"><h3>Bioinformatika</h3><p>Pencarian motif pada urutan DNA atau protein memakai automata. Struktur RNA, dengan pasangan basa yang bersarang, dimodelkan dengan CFG.</p></div>
+  </div>
+</div></section>
+
+<section id="batas" class="alt"><div class="wrap">
+  <div class="rv"><span class="kicker">3.4 · Batas komputasi</span>
+  <h2 class="t">Apa yang tidak bisa dilakukan komputer</h2></div>
+  <div class="two rv">
+    <div class="card"><h3>Halting problem</h3><p>Mesin Turing mewakili semua komputasi algoritmik. Karena itu terbukti ada masalah yang tidak dapat diselesaikan algoritma apa pun, contohnya: apakah program P akan berhenti pada input w?</p><p>Lewat Teorema Rice, hal serupa berlaku untuk hampir semua sifat perilaku program. Itulah sebabnya tidak ada pemeriksa bug atau antivirus yang sempurna, dan alat analisis statis harus memakai aproksimasi.</p></div>
+    <div class="card"><h3>Kesimpulan</h3><p><b>Regular</b> cukup untuk pola sederhana dan sistem dengan status berhingga. <b>Context Free</b> dibutuhkan untuk struktur bersarang seperti bahasa pemrograman. <b>Tipe-0</b> menandai batas dari semua yang dapat dikomputasi.</p><p>Memahami tingkat ini membantu kita memilih alat yang tepat: tidak terlalu lemah untuk masalahnya, dan tidak lebih mahal dari yang diperlukan.</p></div>
+  </div>
+</div></section>
+
+<section class="pagersec"><div class="wrap pager"><a class="btn s" href="materi2.html">← Materi 2</a><a class="btn p" href="index.html">Beranda →</a></div></section>
+<section id="referensi"><div class="wrap rv">
+  <span class="kicker">Referensi</span>
+  <h2 class="t">Daftar pustaka</h2>
+  <ul class="refs">
+    <li>Hopcroft, J. E., Motwani, R., &amp; Ullman, J. D. (2007). <i>Introduction to automata theory, languages, and computation</i> (3rd ed.). Pearson/Addison-Wesley.</li>
+    <li>Linz, P. (2017). <i>An introduction to formal languages and automata</i> (6th ed.). Jones &amp; Bartlett Learning.</li>
+    <li>Sipser, M. (2013). <i>Introduction to the theory of computation</i> (3rd ed.). Cengage Learning.</li>
+  </ul>
+</div></section>
+</main>
+
+<footer><div class="wrap">Disusun oleh <b>Nurul Fiqhranie Azizah Ashfar</b> · NIM D121251009 · © 2026</div></footer>
+
+<script>
+document.documentElement.classList.add("js");
+(function(){
+  var els=document.querySelectorAll(".rv");
+  if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.1});els.forEach(function(e){io.observe(e)});}
+  var $=function(i){return document.getElementById(i)};
+  /* materi 3: lexer + parser mini */
+  function lex(s){var t=[],i=0,m,c;
+    while(i<s.length){c=s.charAt(i);
+      if(/\s/.test(c)){i++;continue}
+      m=/^[A-Za-z_0-9]+/.exec(s.slice(i));
+      if(m){t.push({k:"id",v:m[0]});i+=m[0].length;continue}
+      if("+*()".indexOf(c)>=0){t.push({k:c,v:c});i++;continue}
+      return {t:t,err:"Kesalahan leksikal: karakter “"+c+"” pada posisi "+(i+1)+" tidak dikenali oleh lexer."}}
+    return {t:t}}
+  function parse(t){var p=0;
+    function pk(){return p<t.length?t[p].k:"$"}
+    function at(){return p<t.length?"“"+t[p].v+"”":"akhir input"}
+    function bad(w){throw new Error("Kesalahan sintaks: ditemukan "+at()+" pada token ke-"+(p+1)+", padahal diharapkan "+w+".")}
+    function E(){var e={n:"E",c:[T()]},r;while(pk()==="+"){p++;r=T();e={n:"E",c:[e,{n:"+"},r]}}return e}
+    function T(){var x={n:"T",c:[F()]},r;while(pk()==="*"){p++;r=F();x={n:"T",c:[x,{n:"*"},r]}}return x}
+    function F(){var k=pk(),v,e;
+      if(k==="id"){v=t[p++].v;return {n:"F",c:[{n:"id ["+v+"]"}]}}
+      if(k==="("){p++;e=E();if(pk()!==")")bad("“)”");p++;return {n:"F",c:[{n:"("},e,{n:")"}]}}
+      bad("id atau “(”")}
+    var r=E();if(p<t.length)bad("“+”, “*”, atau akhir input");return r}
+  function tree(n,pre,last,root,out){
+    out.push(root?n.n:pre+(last?"└─ ":"├─ ")+n.n);
+    var np=root?"":pre+(last?"   ":"│  ");
+    (n.c||[]).forEach(function(c,i){tree(c,np,i===n.c.length-1,false,out)})}
+  function run(){var L=lex($("src").value),tk=L.t,res=$("pres"),tr=$("ptree");
+    $("toks").innerHTML=tk.length?tk.map(function(x){return '<span class="tok'+(x.k==="id"?"":" op")+'">'+(x.k==="id"?"id("+x.v+")":x.v)+'</span>'}).join(""):'<span class="tok" style="opacity:.6">(belum ada token)</span>';
+    if(L.err){res.className="res bad";res.textContent=L.err;tr.textContent="(pohon parse tidak dapat dibuat)";return}
+    try{var r=parse(tk),out=[];tree(r,"",true,true,out);
+      res.className="res ok";res.textContent="✔ Sintaks valid: ekspresi ini dapat diturunkan dari grammar.";tr.textContent=out.join("\n")}
+    catch(e){res.className="res bad";res.textContent=e.message;tr.textContent="(pohon parse tidak dapat dibuat)"}}
+  $("exs").innerHTML=["a + b * c","(a + b) * c","(a + b","a + * b","a + b $"].map(function(x){return '<button type="button">'+x+'</button>'}).join("");
+  Array.prototype.forEach.call($("exs").children,function(b){b.onclick=function(){$("src").value=b.textContent;run()}});
+  $("src").oninput=run;
+  run();
+})();
+</script>
+</body>
+</html>

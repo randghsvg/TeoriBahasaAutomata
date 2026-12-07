@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teori Bahasa Formal dan Automata | Nurul Fiqhranie Azizah Ashfar</title>
+<meta name="description" content="Portofolio tiga materi: Unrestricted Grammar, Context Free Language, dan pemanfaatan teori bahasa formal serta automata, oleh Nurul Fiqhranie Azizah Ashfar, D121251009.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <a class="logo" href="index.html">Tipe<span>-0</span></a>
+  <ul><li><a href="materi1.html">Materi 1</a></li><li><a href="materi2.html">Materi 2</a></li><li><a href="materi3.html">Materi 3</a></li><li><a href="index.html#referensi">Referensi</a></li></ul>
+</nav></div></header>
+
+<main>
+<div class="hero" id="beranda">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap">
+    <span class="eyebrow">Teori Bahasa dan Automata</span>
+    <h1><em>Teori Bahasa Formal</em> dan Automata</h1>
+    <p class="lead">Tiga materi, masing-masing di halaman sendiri: Unrestricted Grammar (Tipe-0), Context Free Language (Tipe-2), dan pemanfaatan teori bahasa formal serta automata dalam praktik.</p>
+    <div class="byline"><span>Disusun oleh</span><b>Nurul Fiqhranie Azizah Ashfar</b><span class="nim">NIM D121251009</span></div>
+    <a class="btn p" href="materi1.html">Mulai Belajar</a> <a class="btn s" href="#daftar">Daftar Materi</a>
+  </div>
+</div>
+
+
+<section id="daftar" class="alt"><div class="wrap rv">
+  <span class="kicker">Daftar materi</span>
+  <h2 class="t">Tiga materi yang dibahas</h2>
+  <div class="three">
+    <a class="card tcard" href="materi1.html"><span class="num">1</span><h3>Unrestricted Grammar</h3>
+      <ul class="pts"><li>Apa itu Unrestricted Grammar?</li><li>Perbedaan dengan tiga grammar lain (klasifikasi Chomsky)</li><li>Cara kerja aturan produksi</li><li>Mesin pengenal dan cara kerjanya</li></ul></a>
+    <a class="card tcard" href="materi2.html"><span class="num">2</span><h3>Context Free Language</h3>
+      <ul class="pts"><li>Apa itu, dan posisinya dalam klasifikasi Chomsky</li><li>Mengapa dibutuhkan</li><li>Bagaimana cara kerjanya</li><li>Mesin logika: Pushdown Automaton</li><li>Contoh</li></ul></a>
+    <a class="card tcard" href="materi3.html"><span class="num">3</span><h3>Pemanfaatan Teori</h3>
+      <ul class="pts"><li>Peta pemanfaatan tiap tingkat Chomsky</li><li>Studi kasus compiler (demo lexer dan parser)</li><li>Regex, data, bahasa alami, sirkuit, bioinformatika</li><li>Batas komputasi</li></ul></a>
+  </div>
+</div></section>
+
+<section id="referensi"><div class="wrap rv">
+  <span class="kicker">Referensi</span>
+  <h2 class="t">Daftar pustaka</h2>
+  <ul class="refs">
+    <li>Hopcroft, J. E., Motwani, R., &amp; Ullman, J. D. (2007). <i>Introduction to automata theory, languages, and computation</i> (3rd ed.). Pearson/Addison-Wesley.</li>
+    <li>Linz, P. (2017). <i>An introduction to formal languages and automata</i> (6th ed.). Jones &amp; Bartlett Learning.</li>
+    <li>Sipser, M. (2013). <i>Introduction to the theory of computation</i> (3rd ed.). Cengage Learning.</li>
+  </ul>
+</div></section>
+</main>
+
+<footer><div class="wrap">Disusun oleh <b>Nurul Fiqhranie Azizah Ashfar</b> · NIM D121251009 · © 2026</div></footer>
+
+<script>
+document.documentElement.classList.add("js");
+(function(){
+  var els=document.querySelectorAll(".rv");
+  if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.1});els.forEach(function(e){io.observe(e)});}
+  var $=function(i){return document.getElementById(i)};
+  })();
+</script>
+</body>
+</html>

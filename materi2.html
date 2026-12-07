@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Materi 2: Context Free Language | Nurul Fiqhranie Azizah Ashfar</title>
+<meta name="description" content="Materi 2: Context Free Language (Tipe-2), grammar, pohon parse, dan Pushdown Automaton.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <a class="logo" href="index.html">Tipe<span>-0</span></a>
+  <ul><li><a href="materi1.html">Materi 1</a></li><li><a href="materi2.html" class="on" aria-current="page">Materi 2</a></li><li><a href="materi3.html">Materi 3</a></li><li><a href="#referensi">Referensi</a></li></ul>
+</nav></div></header>
+
+<main>
+<div class="part" id="m2"><div class="wrap rv">
+  <span class="no" aria-hidden="true">2</span>
+  <span class="kicker">Materi 2</span>
+  <h2>Context Free Language</h2>
+  <p>Bahasa bebas konteks (Tipe-2): bahasa yang dihasilkan Context Free Grammar dan dikenali oleh Pushdown Automaton.</p>
+  <div class="toc"><a href="#cfl-apa">Apa itu?</a><a href="#cfl-why">Mengapa</a><a href="#cfl-how">Bagaimana</a><a href="#cfl-mesin">Mesin logika</a><a href="#cfl-contoh">Contoh</a></div>
+</div></div>
+
+<section id="cfl-apa"><div class="wrap">
+  <div class="rv"><span class="kicker k2">2.1 · Apa itu?</span>
+  <h2 class="t">Context Free Grammar dan posisinya pada Hierarki Chomsky</h2>
+  <p class="sub">Context Free Grammar (CFG) adalah tata bahasa Tipe-2. Komponennya sama dengan Tipe-0, yaitu G = (V, Σ, P, S). Yang berbeda hanya bentuk aturan produksinya: sisi kiri harus tepat satu variabel.</p></div>
+  <div class="two rv">
+    <div class="card"><div class="formula">A → γ</div>
+      <p>A ∈ V adalah <b>satu variabel</b>, dan γ ∈ (V ∪ Σ)* adalah string apa pun, termasuk ε.</p>
+      <p>Disebut “bebas konteks” karena A boleh diganti dengan γ di mana pun A muncul, tanpa memedulikan simbol di kiri dan kanannya.</p></div>
+    <div class="card"><h3>Bahasa yang dihasilkan</h3>
+      <p>Himpunan string yang dapat diturunkan dari S disebut <b>Context Free Language (CFL)</b>.</p>
+      <p>Kelas ini lebih luas daripada bahasa regular, tetapi lebih sempit daripada bahasa context-sensitive dan RE.</p></div>
+  </div>
+  <div class="tw rv" style="margin-top:26px"><table>
+    <tr><th>Tipe</th><th>Kelas bahasa</th><th>Contoh bahasa yang masuk kelas ini</th><th>Mesin pengenal</th></tr>
+    <tr><td><span class="dotl" style="background:var(--t3)"></span>3</td><td>Regular</td><td class="mono">{ aⁿbᵐ | n, m ≥ 0 }</td><td>Finite Automaton</td></tr>
+    <tr class="hl"><td><span class="dotl" style="background:var(--t2)"></span>2</td><td><b>Context Free</b></td><td class="mono">{ aⁿbⁿ | n ≥ 1 }</td><td><b>Pushdown Automaton</b></td></tr>
+    <tr><td><span class="dotl" style="background:var(--t1)"></span>1</td><td>Context-Sensitive</td><td class="mono">{ aⁿbⁿcⁿ | n ≥ 1 }</td><td>Linear Bounded Automaton</td></tr>
+    <tr><td><span class="dotl" style="background:var(--t0)"></span>0</td><td>Unrestricted (RE)</td><td>Masalah halting (RE, tetapi tidak decidable)</td><td>Turing Machine</td></tr>
+  </table></div>
+  <p class="note rv">Setiap bahasa regular juga CFL, tetapi tidak sebaliknya: aⁿbⁿ adalah CFL yang bukan regular. Bahasa aⁿbⁿcⁿ dari <a href="materi1.html" style="border-bottom:2px solid var(--pink)">Materi 1</a> sudah melewati batas CFL, karena membutuhkan aturan dengan sisi kiri dua simbol seperti CB → BC.</p>
+</div></section>
+
+<section id="cfl-why" class="alt"><div class="wrap">
+  <div class="rv"><span class="kicker k3">2.2 · Mengapa?</span>
+  <h2 class="t">Mengapa bahasa bebas konteks dibutuhkan</h2>
+  <p class="sub">CFL berada di titik tengah yang berguna: cukup kuat untuk struktur bersarang, tetapi masih mudah dianalisis oleh komputer.</p></div>
+  <div class="three rv">
+    <div class="card"><h3>Regular tidak cukup</h3><p>Finite automaton hanya punya sejumlah status berhingga, sehingga tidak bisa menghitung. Ia tidak mampu mencocokkan kurung buka dan kurung tutup yang jumlahnya tak terbatas, atau memeriksa aⁿbⁿ (dibuktikan dengan pumping lemma).</p></div>
+    <div class="card"><h3>Struktur bersarang</h3><p>Ekspresi aritmetika, blok kode, tag HTML/XML, dan JSON bersifat bersarang. CFG menuliskan rekursi ini secara langsung, misalnya S → (S)S.</p></div>
+    <div class="card"><h3>Masih bisa diolah</h3><p>Keanggotaan string pada CFL selalu dapat diputuskan, dan ada algoritma parsing yang efisien. Hal ini tidak berlaku pada Tipe-0.</p></div>
+  </div>
+  <div class="tw rv" style="margin-top:26px"><table>
+    <tr><th>Tipe</th><th>Kekuatan</th><th>Memeriksa apakah string anggota bahasa</th></tr>
+    <tr><td><span class="dotl" style="background:var(--t3)"></span>3 · Regular</td><td>Pola tanpa memori tambahan</td><td>Selalu berhenti, waktu linear terhadap panjang string</td></tr>
+    <tr class="hl"><td><span class="dotl" style="background:var(--t2)"></span>2 · Context Free</td><td>Struktur bersarang (satu stack)</td><td>Selalu berhenti; algoritma CYK O(n³) untuk CFG umum, dan LL/LR linear untuk subkelas yang dipakai bahasa pemrograman</td></tr>
+    <tr><td><span class="dotl" style="background:var(--t1)"></span>1 · Context-Sensitive</td><td>Bergantung konteks</td><td>Selalu berhenti, tetapi sangat mahal (PSPACE-complete)</td></tr>
+    <tr><td><span class="dotl" style="background:var(--t0)"></span>0 · Unrestricted</td><td>Semua komputasi</td><td>Tidak ada jaminan berhenti (tidak decidable)</td></tr>
+  </table></div>
+</div></section>
+
+<section id="cfl-how"><div class="wrap">
+  <div class="rv"><span class="kicker k4">2.3 · Bagaimana?</span>
+  <h2 class="t">Bagaimana grammar bebas konteks bekerja</h2>
+  <p class="sub">Pada setiap langkah, pilih satu variabel lalu ganti dengan sisi kanan salah satu aturannya. Contoh berikut adalah grammar ekspresi aritmetika. Tekan “Berikutnya” untuk menurunkan id+id*id.</p></div>
+  <div class="stepper rv">
+    <div class="rules" id="crules"></div>
+    <div class="strbox" id="cstr" aria-live="polite">E</div>
+    <div class="expl" id="cexpl"></div>
+    <div class="ctrl">
+      <button class="btn s" id="cprev" type="button">← Sebelumnya</button>
+      <button class="btn p" id="cnext" type="button">Berikutnya →</button>
+      <button class="btn s" id="creset" type="button">Ulangi</button>
+      <div class="prog"><i id="cbar"></i></div>
+    </div>
+  </div>
+  <div class="two rv" style="margin-top:22px">
+    <div class="card"><h3>Pohon parse</h3>
+      <p>Hasil derivasi di atas dapat digambar sebagai pohon. Perkalian berada lebih dalam di pohon daripada penjumlahan, sehingga dihitung lebih dulu.</p>
+<pre class="tree">E
+├─ E
+│  └─ T
+│     └─ F
+│        └─ id
+├─ +
+└─ T
+   ├─ T
+   │  └─ F
+   │     └─ id
+   ├─ *
+   └─ F
+      └─ id</pre></div>
+    <div class="card"><h3>Derivasi dan ambiguitas</h3>
+      <p><b>Leftmost derivation</b> selalu mengganti variabel paling kiri, sedangkan <b>rightmost</b> mengganti yang paling kanan. Satu pohon parse bisa punya banyak urutan derivasi, tetapi hanya satu leftmost.</p>
+      <p>Grammar disebut <b>ambigu</b> bila ada string dengan lebih dari satu pohon parse. Contohnya E → E+E | E*E | id pada id+id*id. Grammar bertingkat E, T, F di atas tidak ambigu dan sekaligus menetapkan * lebih dulu daripada +.</p></div>
+  </div>
+</div></section>
+
+<section id="cfl-mesin" class="alt"><div class="wrap">
+  <div class="rv"><span class="kicker">2.4 · Mesin logika</span>
+  <h2 class="t">Pushdown Automaton (PDA)</h2>
+  <p class="sub">Ya, ada mesin yang mengenali CFL, yaitu Pushdown Automaton. PDA adalah finite automaton yang dilengkapi <b>stack</b>, memori tak terbatas yang hanya dapat diakses dari bagian atasnya.</p></div>
+  <div class="card rv"><h3>Apa itu PDA?</h3>
+    <div class="formula">δ(q, a, X) = (p, γ)</div>
+    <p>Pada status q, mesin membaca input a (atau ε) dengan simbol X di puncak stack, lalu pindah ke status p dan mengganti X dengan string γ. Jika γ = ε, simbol di-<i>pop</i>; jika γ = YX, simbol Y di-<i>push</i>.</p>
+    <p>Secara formal M = (Q, Σ, Γ, δ, q₀, Z₀, F). String diterima bila input habis dan mesin berada di status akhir (menerima dengan stack kosong juga setara). PDA yang nondeterministik lebih kuat daripada yang deterministik, misalnya untuk palindrom. Hasil pentingnya: <b>CFG ⇔ PDA ⇔ CFL</b>.</p></div>
+  <div class="card rv" style="margin-top:22px"><h3>Bagaimana PDA bekerja? Simulasi: mengenali aabb</h3>
+    <p>PDA ini menerima aⁿbⁿ (n ≥ 1): setiap a di-push, setiap b mem-pop satu a.</p>
+    <div class="rules" id="prules" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))"></div>
+    <div class="pda">
+      <div><div class="lbl">Input</div><div class="tape" id="ptape" style="margin:0 0 26px"></div></div>
+      <div><div class="lbl">Stack</div><div class="stack" id="pstack"></div></div>
+      <div><div class="lbl">Status</div><div class="state" id="pstate">q₀</div></div>
+    </div>
+    <div class="expl" id="pexpl" style="text-align:center"></div>
+    <div class="ctrl" style="justify-content:center">
+      <button class="btn s" id="pprev" type="button">← Sebelumnya</button>
+      <button class="btn p" id="pnext" type="button">Langkah berikutnya →</button>
+      <button class="btn s" id="preset" type="button">Ulangi</button>
+    </div>
+    <p class="note" style="text-align:center">Untuk aab, input habis saat stack masih menyisakan A sehingga mesin tidak bisa mencapai q₂, dan string ditolak.</p>
+  </div>
+  <div class="card rv" style="margin-top:22px;text-align:center"><h3>Tambahan memori menentukan kekuatan mesin</h3>
+    <div class="eq"><span style="background:var(--t3);color:var(--ink)">Finite Automaton<br><small>tanpa memori</small></span><i>→</i><span style="background:var(--t2);color:var(--ink)">Pushdown Automaton<br><small>stack</small></span><i>→</i><span style="background:var(--t0);color:#fff">Turing Machine<br><small>pita tak terbatas</small></span></div></div>
+</div></section>
+
+<section id="cfl-contoh"><div class="wrap">
+  <div class="rv"><span class="kicker k2">2.5 · Contoh</span>
+  <h2 class="t">Contoh bahasa bebas konteks</h2>
+  <p class="sub">Keempat bahasa berikut bukan bahasa regular, tetapi semuanya dapat ditulis dengan CFG.</p></div>
+  <div class="tw rv"><table>
+    <tr><th>Bahasa</th><th>Grammar</th><th>Contoh derivasi</th></tr>
+    <tr><td>Kurung seimbang</td><td class="mono">S → (S)S | ε</td><td class="mono">S ⇒ (S)S ⇒ ()S ⇒ ()(S)S ⇒ ()()S ⇒ ()()</td></tr>
+    <tr><td class="mono">aⁿbⁿ, n ≥ 1</td><td class="mono">S → aSb | ab</td><td class="mono">S ⇒ aSb ⇒ aaSbb ⇒ aaabbb</td></tr>
+    <tr><td>Palindrom atas {a, b}</td><td class="mono">S → aSa | bSb | a | b | ε</td><td class="mono">S ⇒ aSa ⇒ abSba ⇒ abbba</td></tr>
+    <tr><td>Ekspresi aritmetika</td><td class="mono">E → E+T | T<br>T → T*F | F<br>F → (E) | id</td><td>Lihat simulasi pada 2.3</td></tr>
+  </table></div>
+  <p class="note rv">Pada palindrom, PDA harus “menebak” letak tengah string, itulah sebabnya diperlukan nondeterminisme.</p>
+</div></section>
+
+<section id="cfl-rangkum" class="alt"><div class="wrap rv">
+  <span class="kicker k3">2.6 · Kesimpulan</span>
+  <h2 class="t">Kesimpulan</h2>
+  <ol class="sum">
+    <li><b>Definisi.</b> Grammar dengan aturan A → γ, sisi kiri berupa satu variabel.</li>
+    <li><b>Hierarki.</b> Tipe-2: di atas Regular, di bawah Context-Sensitive.</li>
+    <li><b>Cara kerja.</b> Mengganti satu variabel dengan sisi kanan aturannya; hasilnya dapat digambar sebagai pohon parse.</li>
+    <li><b>Mesin pengenal.</b> Pushdown Automaton, yaitu finite automaton dengan stack.</li>
+  </ol>
+</div></section>
+
+<section class="pagersec"><div class="wrap pager"><a class="btn s" href="materi1.html">← Materi 1</a><a class="btn p" href="materi3.html">Materi 3: Pemanfaatan →</a></div></section>
+<section id="referensi"><div class="wrap rv">
+  <span class="kicker">Referensi</span>
+  <h2 class="t">Daftar pustaka</h2>
+  <ul class="refs">
+    <li>Hopcroft, J. E., Motwani, R., &amp; Ullman, J. D. (2007). <i>Introduction to automata theory, languages, and computation</i> (3rd ed.). Pearson/Addison-Wesley.</li>
+    <li>Linz, P. (2017). <i>An introduction to formal languages and automata</i> (6th ed.). Jones &amp; Bartlett Learning.</li>
+    <li>Sipser, M. (2013). <i>Introduction to the theory of computation</i> (3rd ed.). Cengage Learning.</li>
+  </ul>
+</div></section>
+</main>
+
+<footer><div class="wrap">Disusun oleh <b>Nurul Fiqhranie Azizah Ashfar</b> · NIM D121251009 · © 2026</div></footer>
+
+<script>
+document.documentElement.classList.add("js");
+(function(){
+  var els=document.querySelectorAll(".rv");
+  if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.1});els.forEach(function(e){io.observe(e)});}
+  var $=function(i){return document.getElementById(i)};
+  /* materi 2: derivasi CFG */
+  function stepper(p,R,D){var n=0,g=function(x){return $(p+x)};
+    g("rules").innerHTML=R.map(function(x,k){return '<div class="rule" id="'+p+'r'+k+'">'+(k+1)+'. '+x+'</div>'}).join("");
+    function draw(){var d=D[n],s=d.s,h=d.h;
+      g("str").innerHTML=(d.r>=0&&h[1]>h[0])?s.slice(0,h[0])+"<mark>"+s.slice(h[0],h[1])+"</mark>"+s.slice(h[1]):s;
+      g("expl").innerHTML="<b>Langkah "+n+" dari "+(D.length-1)+".</b> "+d.t;
+      for(var k=0;k<R.length;k++)$(p+"r"+k).className="rule"+(k===d.r?" on":"");
+      g("bar").style.width=(n/(D.length-1)*100)+"%";
+      g("prev").disabled=n===0;g("next").disabled=n===D.length-1}
+    g("next").onclick=function(){if(n<D.length-1){n++;draw()}};
+    g("prev").onclick=function(){if(n>0){n--;draw()}};
+    g("reset").onclick=function(){n=0;draw()};
+    draw()}
+  stepper("c",["E → E+T","E → T","T → T*F","T → F","F → (E)","F → id"],[
+   {s:"E",r:-1,h:[0,0],t:"Mulai dari <b>simbol awal E</b>. Pada setiap langkah kita mengganti <b>satu variabel</b> (yang paling kiri) dengan sisi kanan salah satu aturannya."},
+   {s:"E+T",r:0,h:[0,3],t:"Aturan 1 mengganti E dengan E+T, karena kita menginginkan dua suku yang dijumlahkan."},
+   {s:"T+T",r:1,h:[0,1],t:"Aturan 2 mengganti E paling kiri dengan T. Penggantian hanya melihat satu variabel, tanpa peduli simbol di sekitarnya."},
+   {s:"F+T",r:3,h:[0,1],t:"Aturan 4 mengganti T paling kiri dengan F."},
+   {s:"id+T",r:5,h:[0,2],t:"Aturan 6 mengganti F dengan terminal <b>id</b>. Suku pertama selesai."},
+   {s:"id+T*F",r:2,h:[3,6],t:"Aturan 3 mengganti T berikutnya dengan T*F. Perkalian berada di dalam suku, sehingga <b>*</b> diproses lebih dulu daripada <b>+</b>."},
+   {s:"id+F*F",r:3,h:[3,4],t:"Aturan 4 mengganti T paling kiri dengan F."},
+   {s:"id+id*F",r:5,h:[3,5],t:"Aturan 6 mengganti F dengan id."},
+   {s:"id+id*id",r:5,h:[6,8],t:"Aturan 6 mengganti F terakhir dengan id. Tidak ada variabel tersisa, jadi <b>id+id*id ∈ L(G)</b>."}
+  ]);
+  /* materi 2: PDA */
+  var PT=["δ(q₀, a, Z) = (q₀, AZ)","δ(q₀, a, A) = (q₀, AA)","δ(q₀, b, A) = (q₁, ε)","δ(q₁, b, A) = (q₁, ε)","δ(q₁, ε, Z) = (q₂, Z)"];
+  var PS=[
+   {q:0,s:["Z"],p:0,r:-1,t:"Mulai di q₀. Stack hanya berisi Z, penanda dasar stack."},
+   {q:0,s:["Z","A"],p:1,r:0,t:"Membaca <b>a</b> dengan Z di puncak: push A."},
+   {q:0,s:["Z","A","A"],p:2,r:1,t:"Membaca <b>a</b> dengan A di puncak: push A lagi. Stack kini mencatat jumlah a, yaitu dua."},
+   {q:1,s:["Z","A"],p:3,r:2,t:"Membaca <b>b</b> dengan A di puncak: pop A dan pindah ke q₁. Satu a telah dipasangkan dengan satu b."},
+   {q:1,s:["Z"],p:4,r:3,t:"Membaca <b>b</b> kedua: pop A lagi. Jumlah b sama dengan jumlah a, sehingga stack kembali hanya berisi Z."},
+   {q:2,s:["Z"],p:4,r:4,ok:1,t:"Input habis dan Z di puncak: pindah ke status akhir q₂ tanpa membaca input (ε). <b>String aabb diterima.</b>"}
+  ];
+  var pi=0,PW="aabb",SUB=["₀","₁","₂"];
+  $("prules").innerHTML=PT.map(function(x,k){return '<div class="rule" id="pr'+k+'">'+(k+1)+'. '+x+'</div>'}).join("");
+  function pdraw(){var d=PS[pi];
+    $("ptape").innerHTML=PW.split("").map(function(ch,k){return '<div class="cell'+(k<d.p?" Y":"")+(k===d.p?" head":"")+'">'+ch+'</div>'}).join("");
+    $("pstack").innerHTML=d.s.slice().reverse().map(function(x){return '<div class="sitem '+(x==="Z"?"z":"a")+'">'+x+'</div>'}).join("");
+    $("pstate").textContent="q"+SUB[d.q];$("pstate").className="state"+(d.ok?" ok":"");
+    for(var k=0;k<PT.length;k++)$("pr"+k).className="rule"+(k===d.r?" on":"");
+    $("pexpl").innerHTML="<b>Langkah "+pi+" dari "+(PS.length-1)+".</b> "+d.t;
+    $("pprev").disabled=pi===0;$("pnext").disabled=pi===PS.length-1}
+  $("pnext").onclick=function(){if(pi<PS.length-1){pi++;pdraw()}};
+  $("pprev").onclick=function(){if(pi>0){pi--;pdraw()}};
+  $("preset").onclick=function(){pi=0;pdraw()};
+  pdraw();
+  })();
+</script>
+</body>
+</html>
