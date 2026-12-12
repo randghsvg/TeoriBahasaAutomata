@@ -215,9 +215,9 @@ footer{text-align:center;padding:40px 5vw;color:var(--mut);font-size:14px;border
       <p style="margin-top:14px"><a class="btn o" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1DK1RkrxTekwGhnaXzbq0ruwPibH3kSaT/view?usp=drive_link">Buka video di Google Drive ↗</a></p>
     </section>
     <section class="blk rv"><h2><span>01</span>What is it?</h2><div class="rule"></div>
-      <p><b>Unrestricted grammar</b> (grammar tipe-0, atau <i>phrase-structure grammar</i>) adalah grammar formal <code>G = (V, Σ, R, S)</code> yang aturan produksinya <b>tidak dibatasi</b> selain satu syarat: sisi kiri harus memuat minimal satu variabel.</p>
+      <p><b>Unrestricted grammar</b> (grammar tipe-0, atau <i>phrase-structure grammar</i>) adalah grammar formal <code>G = (V, Σ, R, S)</code> yang aturan produksinya tidak dibatasi selain satu syarat, yaitu sisi kiri harus memuat minimal satu variabel.</p>
       <div class="box k"><b>Bentuk aturan:</b> <code>α → β</code>, dengan <code>α ∈ (V ∪ Σ)⁺</code> yang memuat paling sedikit satu variabel, dan <code>β ∈ (V ∪ Σ)*</code> (boleh kosong atau lebih pendek dari α).</div>
-      <p>Bahasa yang dihasilkan disebut <b>bahasa rekursif enumerable</b> (<i>recursively enumerable</i>, RE). Artinya, ada prosedur yang dapat mendaftar (menghasilkan) semua string dalam bahasa tersebut, meskipun belum tentu dapat memutuskan keanggotaan string di luar bahasa.</p>
+      <p>Bahasa yang dihasilkan disebut bahasa rekursif enumerable (<i>recursively enumerable</i>, RE). Artinya, ada prosedur yang dapat menghasilkan semua string dalam bahasa tersebut, meskipun belum tentu dapat memutuskan keanggotaan string di luar bahasa.</p>
     </section>
     <section class="blk rv"><h2><span>02</span>Perbedaan dengan 3 Grammar Lain (Klasifikasi Chomsky)</h2><div class="rule"></div>
       <div class="tw"><table>
@@ -227,20 +227,20 @@ footer{text-align:center;padding:40px 5vw;color:var(--mut);font-size:14px;border
         <tr><td>2</td><td>Context-Free</td><td><code>A → γ</code> (satu variabel di kiri)</td><td>Bebas konteks</td><td>Pushdown Automata</td></tr>
         <tr><td>3</td><td>Regular</td><td><code>A → aB</code> atau <code>A → a</code></td><td>Reguler</td><td>Finite Automata</td></tr>
       </table></div>
-      <p style="margin-top:16px">Hubungan inklusinya: <b>Reguler ⊂ Bebas konteks ⊂ Context-sensitive ⊂ Rekursif enumerable</b>. Semakin tinggi tipenya, semakin <i>ekspresif</i> grammar tersebut, tetapi semakin sulit dianalisis. Pada tipe-0, masalah keanggotaan string umumnya <b>tidak dapat diputuskan</b> (<i>undecidable</i>).</p>
+      <p style="margin-top:16px">Hubungan inklusinya: <b>Reguler ⊂ Bebas konteks ⊂ Context-sensitive ⊂ Rekursif enumerable</b>. Semakin tinggi tipenya, semakin ekspresif grammar tersebut, tetapi semakin sulit dianalisis. Pada tipe-0, masalah keanggotaan string umumnya tidak dapat diputuskan.</p>
     </section>
     <section class="blk rv"><h2><span>03</span>How the production rule works?</h2><div class="rule"></div>
-      <p>Aturan produksi bekerja sebagai <b>penulisan ulang</b> (<i>rewriting</i>): jika string saat ini memuat <code>α</code> sebagai substring, maka substring itu boleh diganti dengan <code>β</code>. Proses dimulai dari simbol awal <code>S</code> dan berhenti ketika string hanya berisi terminal.</p>
+      <p>Aturan produksi bekerja sebagai penulisan ulang (<i>rewriting</i>): jika string saat ini memuat <code>α</code> sebagai substring, maka substring itu boleh diganti dengan <code>β</code>. Proses dimulai dari simbol awal <code>S</code> dan berhenti ketika string hanya berisi terminal.</p>
       <div class="box"><b>Contoh:</b> grammar untuk <code>L = { aⁿbⁿcⁿ | n ≥ 1 }</code><br>
       <span class="mono">S → aSBC | aBC</span> · <span class="mono">CB → BC</span> · <span class="mono">aB → ab</span> · <span class="mono">bB → bb</span> · <span class="mono">bC → bc</span> · <span class="mono">cC → cc</span><br>
       <small>Aturan <code>CB → BC</code> memiliki dua simbol di sisi kiri, sehingga tidak mungkin ada pada grammar bebas konteks. Itulah ciri khas grammar yang lebih umum.</small></div>
       <div class="demo" id="d1"></div>
     </section>
     <section class="blk rv"><h2><span>04</span>Are there logical machines to recognize it? How do they work?</h2><div class="rule"></div>
-      <p>Ya, ada mesin logika yang mengenal Unrestricted Grammar. Pengenal bahasa ini adalah <b>Mesin Turing</b> (<i>Turing Machine</i>). Sebuah bahasa dihasilkan oleh unrestricted grammar <b>jika dan hanya jika</b> bahasa tersebut diterima oleh suatu mesin Turing.</p>
+      <p>Ya, ada mesin logika yang mengenal Unrestricted Grammar, yaitu <b>Mesin Turing</b> (<i>Turing Machine</i>). Sebuah bahasa dihasilkan oleh unrestricted grammar jika dan hanya jika bahasa tersebut diterima oleh suatu mesin Turing.</p>
       <div class="grid2">
-        <div class="box"><b>Komponen</b><br>Pita tak hingga (memori), kepala baca/tulis, himpunan keadaan (state) berhingga, dan fungsi transisi <code>δ(q, a) = (p, b, L/R)</code>.</div>
-        <div class="box"><b>Cara kerja</b><br>Pada tiap langkah, mesin membaca simbol, menulis simbol baru, menggeser kepala ke kiri atau kanan, lalu berpindah state. Mesin menerima bila mencapai state akhir. Untuk string di luar bahasa, mesin bisa menolak atau <b>berjalan selamanya</b>.</div>
+        <div class="box"><b>Komponen</b><br>Pita tak hingga (memori), head baca/tulis, himpunan keadaan (state) berhingga, dan fungsi transisi <code>δ(q, a) = (p, b, L/R)</code>.</div>
+        <div class="box"><b>Cara kerja</b><br>Pada tiap langkah, mesin membaca simbol, menulis simbol baru, menggeser head ke kiri atau kanan, lalu berpindah state. Mesin menerima bila mencapai state akhir. Untuk string di luar bahasa, mesin bisa menolak atau berjalan selamanya (<i>infinite loop</i>).</div>
       </div>
       <p>Simulasi berikut adalah mesin Turing untuk <code>aⁿbⁿcⁿ</code>. Ia menandai satu <code>a</code> menjadi X, satu <code>b</code> menjadi Y, satu <code>c</code> menjadi Z, lalu mengulang sampai semua simbol tertandai.</p>
       <div class="demo" id="d2"></div>
@@ -261,20 +261,20 @@ footer{text-align:center;padding:40px 5vw;color:var(--mut);font-size:14px;border
   <header class="ph"><div class="in"><div class="eyebrow">Materi 02</div><h1>Context Free Language</h1><p>Bahasa yang dihasilkan grammar bebas konteks: fondasi sintaks bahasa pemrograman.</p></div></header>
   <div class="body">
     <section class="blk rv"><h2><span>01</span>What: relasi dengan Klasifikasi Chomsky</h2><div class="rule"></div>
-      <p><b>Context Free Grammar (CFG)</b> adalah grammar tipe-2 <code>G = (V, Σ, R, S)</code> dengan aturan berbentuk <code>A → γ</code>: sisi kiri hanya <b>satu variabel</b>, sisi kanan berupa string variabel/terminal apa pun (<code>γ ∈ (V ∪ Σ)*</code>). Himpunan bahasa yang dihasilkannya adalah <b>Context Free Language (CFL)</b>.</p>
+      <p><b>Context Free Grammar (CFG)</b> adalah grammar tipe-2 <code>G = (V, Σ, R, S)</code> dengan aturan berbentuk <code>A → γ</code>: sisi kiri hanya satu variabel, sisi kanan berupa string variabel/terminal apa pun (<code>γ ∈ (V ∪ Σ)*</code>). Himpunan bahasa yang dihasilkannya adalah <b>Context Free Language (CFL)</b>.</p>
       <div class="box k">Posisi dalam hierarki: <b>Reguler (tipe-3) ⊂ CFL (tipe-2) ⊂ Context-sensitive (tipe-1) ⊂ RE (tipe-0)</b>.<br>Setiap bahasa reguler adalah CFL, tetapi tidak sebaliknya. Contoh: <code>aⁿbⁿ</code> adalah CFL yang bukan reguler, sedangkan <code>aⁿbⁿcⁿ</code> bukan CFL.</div>
     </section>
     <section class="blk rv"><h2><span>02</span>Why</h2><div class="rule"></div>
-      <p>Mesin berhingga (finite automata) tidak memiliki memori untuk menghitung tanpa batas, sehingga tidak dapat mengenali struktur <b>bersarang</b> seperti kurung seimbang atau <code>aⁿbⁿ</code>. CFG hadir untuk menjelaskan struktur rekursif tersebut, yang muncul pada:</p>
+      <p>Mesin berhingga (finite automata) tidak memiliki memori untuk menghitung tanpa batas, sehingga tidak dapat mengenali struktur bersarang seperti kurung seimbang atau <code>aⁿbⁿ</code>. CFG ada untuk menjelaskan struktur rekursif tersebut, yang muncul pada:</p>
       <div class="grid2"><div class="box">Sintaks bahasa pemrograman (blok, ekspresi, kurung)</div><div class="box">Dokumen terstruktur seperti XML dan HTML</div><div class="box">Ekspresi aritmetika dengan prioritas operator</div><div class="box">Analisis struktur kalimat bahasa alami (tahap awal)</div></div>
     </section>
     <section class="blk rv"><h2><span>03</span>How</h2><div class="rule"></div>
-      <p>CFG bekerja dengan <b>derivasi</b>: mulai dari <code>S</code>, ganti variabel paling kiri (<i>leftmost derivation</i>) dengan sisi kanan salah satu aturannya, ulangi hingga hanya terminal tersisa. Riwayat derivasi dapat digambarkan sebagai <b>pohon penurunan</b> (<i>parse tree</i>). Grammar disebut <b>ambigu</b> jika suatu string memiliki lebih dari satu pohon penurunan.</p>
+      <p>CFG bekerja dengan <b>derivasi</b>: mulai dari <code>S</code>, ganti variabel paling kiri (<i>leftmost derivation</i>) dengan sisi kanan salah satu aturannya, ulangi hingga hanya terminal tersisa. Riwayat derivasi dapat digambarkan sebagai pohon penurunan (<i>parse tree</i>). Grammar disebut ambigu jika suatu string memiliki lebih dari satu pohon penurunan.</p>
       <div class="box"><b>Grammar:</b> <span class="mono">S → aSb | ε</span> menghasilkan <code>L = { aⁿbⁿ | n ≥ 0 }</code>. Atur nilai n di bawah, lalu telusuri derivasinya.</div>
       <div class="demo" id="d3"></div>
     </section>
     <section class="blk rv"><h2><span>04</span>Mesin Logic (what, how)</h2><div class="rule"></div>
-      <p><b>What:</b> pengenal CFL adalah <b>Pushdown Automata (PDA)</b>, yaitu finite automata yang dilengkapi <b>stack</b> sebagai memori. Sebuah bahasa adalah CFL jika dan hanya jika ada PDA yang menerimanya. Secara formal, PDA adalah tuple <code>(Q, Σ, Γ, δ, q₀, Z₀, F)</code>.</p>
+      <p><b>What:</b> pengenal CFL adalah <b>Pushdown Automata (PDA)</b>, yaitu finite automata yang dilengkapi stack sebagai memori. Sebuah bahasa adalah CFL jika dan hanya jika ada PDA yang menerimanya. Secara formal, PDA adalah tuple <code>(Q, Σ, Γ, δ, q₀, Z₀, F)</code>.</p>
       <p><b>How:</b> pada tiap langkah PDA membaca simbol input, melihat puncak stack, lalu menentukan state berikutnya dan operasi stack (<i>push</i> atau <i>pop</i>). Untuk <code>aⁿbⁿ</code>: setiap <code>a</code> di-<i>push</i>, setiap <code>b</code> meng-<i>pop</i>, dan string diterima bila input habis dengan stack kosong.</p>
       <div class="demo" id="d4"></div>
     </section>
@@ -299,9 +299,9 @@ footer{text-align:center;padding:40px 5vw;color:var(--mut);font-size:14px;border
 
 <!-- PEMANFAATAN -->
 <main id="pemanfaatan" class="page">
-  <header class="ph"><div class="in"><div class="eyebrow">Materi 03</div><h1>Pemanfaatan Pengetahuan Teori Bahasa Formal &amp; Automata</h1><p>Teori ini bukan sekadar abstrak: ia menjadi fondasi banyak perangkat lunak yang kita gunakan setiap hari.</p></div></header>
+  <header class="ph"><div class="in"><div class="eyebrow">Materi 03</div><h1>Pemanfaatan Pengetahuan Teori Bahasa Formal &amp; Automata</h1><p>fondasi banyak perangkat lunak yang kita gunakan setiap hari.</p></div></header>
   <div class="body">
-    <p class="rv">Klik setiap kartu untuk membaca penerapannya.</p>
+    <p class="rv"></p>
     <details class="rv" open><summary>Compiler dan Interpreter</summary><p><b>Analisis leksikal</b> memakai ekspresi reguler dan finite automata untuk memecah kode menjadi token (kata kunci, identifier, angka). <b>Analisis sintaks</b> memakai CFG dan parser berbasis konsep PDA (LL dan LR) untuk memeriksa struktur program dan membentuk <i>parse tree</i>.</p></details>
     <details class="rv"><summary>Ekspresi Reguler dan Pencarian Teks</summary><p>Fitur cari-ganti, validasi format (email, nomor telepon, NIM), hingga perintah <code>grep</code> dibangun di atas ekspresi reguler yang ekuivalen dengan finite automata.</p></details>
     <details class="rv"><summary>Pemrosesan Bahasa Alami</summary><p>Grammar bebas konteks, termasuk versi probabilistiknya, digunakan untuk <i>parsing</i> struktur kalimat, sementara automata berhingga dipakai pada pemrosesan morfologi dan pengenalan ucapan.</p></details>
@@ -309,8 +309,8 @@ footer{text-align:center;padding:40px 5vw;color:var(--mut);font-size:14px;border
     <details class="rv"><summary>Verifikasi Perangkat Lunak dan Protokol</summary><p>Model checking memodelkan sistem sebagai automata untuk memeriksa apakah sifat tertentu (misalnya tidak terjadi <i>deadlock</i>) selalu terpenuhi. Mesin keadaan juga dipakai untuk merancang protokol jaringan dan logika kontrol.</p></details>
     <details class="rv"><summary>Bioinformatika</summary><p>Struktur sekunder RNA memiliki pola pasangan basa yang bersarang, sehingga dapat dimodelkan dengan grammar bebas konteks.</p></details>
     <details class="rv"><summary>Game, Antarmuka, dan Chatbot</summary><p>Finite state machine mengatur perilaku karakter game, alur layar aplikasi, dan alur dialog chatbot berbasis aturan.</p></details>
-    <details class="rv"><summary>Batas Kemampuan Komputasi</summary><p>Mesin Turing memberi definisi formal tentang apa yang dapat dihitung. Dari sini diketahui bahwa beberapa masalah, seperti <i>halting problem</i>, <b>tidak dapat diselesaikan</b> oleh algoritma apa pun. Pengetahuan ini membantu insinyur menyadari batas alat analisis otomatis.</p></details>
-    <div class="box k rv" style="margin-top:34px"><b>Kesimpulan:</b> tiap tingkat hierarki Chomsky menjawab kebutuhan berbeda: reguler untuk pola sederhana, bebas konteks untuk struktur bersarang, dan tipe-0 untuk batas teoretis komputasi. Memahami ketiganya membantu mahasiswa Teknik Informatika memilih alat yang tepat dalam merancang bahasa, compiler, dan sistem cerdas.</div>
+    <details class="rv"><summary>Batas Kemampuan Komputasi</summary><p>Mesin Turing memberi definisi formal tentang apa yang dapat dihitung. Dari sini diketahui bahwa beberapa masalah, seperti <i>halting problem</i>, tidak dapat diselesaikan oleh algoritma apa pun. Pengetahuan ini membantu menyadari batas alat analisis otomatis.</p></details>
+    <div class="box k rv" style="margin-top:34px"><b>Kesimpulan:</b> tiap tingkat hierarki Chomsky menjawab kebutuhan berbeda: reguler untuk pola sederhana, bebas konteks untuk struktur bersarang, dan tipe-0 untuk batas teoretis komputasi. Memahami ketiganya membantu memilih alat yang tepat dalam merancang bahasa, compiler, dan sistem cerdas.</div>
   </div>
 </main>
 
